@@ -149,6 +149,19 @@ public:
     };
 
     /*!
+     * \value DnsOverTlsDefault
+     * \value DnsOverTlsNo
+     * \value DnsOverTlsOpportunistic
+     * \value DnsOverTlsYes
+     */
+    enum DnsOverTls {
+        DnsOverTlsDefault = -1,
+        DnsOverTlsNo = 0,
+        DnsOverTlsOpportunistic = 1,
+        DnsOverTlsYes = 2
+    };
+
+    /*!
      */
     static ConnectionType typeFromString(const QString &typeString);
     /*!
@@ -328,6 +341,13 @@ public:
     /*!
      */
     Mdns mdns() const;
+
+    /*!
+     */
+    void setDnsOverTls(DnsOverTls dnsOverTls);
+    /*!
+     */
+    DnsOverTls dnsOverTls() const;
 
     /*!
      */

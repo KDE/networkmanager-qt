@@ -53,6 +53,10 @@
 #define NM_SETTING_LOOPBACK_SETTING_NAME "loopback"
 #endif
 
+#if !NM_CHECK_VERSION(1, 34, 0)
+#define NM_SETTING_CONNECTION_DNS_OVER_TLS "dns-over-tls"
+#endif
+
 #include "genericsetting.h"
 #include "teamsetting.h"
 
@@ -76,6 +80,7 @@ NetworkManager::ConnectionSettingsPrivate::ConnectionSettingsPrivate(ConnectionS
     , lldp(ConnectionSettings::LldpDefault)
     , metered(ConnectionSettings::MeteredUnknown)
     , mdns(ConnectionSettings::MdnsDefault)
+    , dnsOverTls(ConnectionSettings::DnsOverTlsDefault)
     , q_ptr(q)
 {
 }
@@ -520,6 +525,7 @@ NetworkManager::ConnectionSettings::ConnectionSettings(const NetworkManager::Con
     setLldp(other->lldp());
     setMetered(other->metered());
     setMdns(other->mdns());
+    setDnsOverTls(other->dnsOverTls());
     setStableId(other->stableId());
 
     d->initSettings(other);
@@ -613,6 +619,10 @@ void NetworkManager::ConnectionSettings::fromMap(const NMVariantMapMap &map)
 
     if (connectionSettings.contains(QLatin1String(NM_SETTING_CONNECTION_MDNS))) {
         setMdns((NetworkManager::ConnectionSettings::Mdns)connectionSettings.value(QLatin1String(NM_SETTING_CONNECTION_MDNS)).toInt());
+    }
+
+    if (connectionSettings.contains(QLatin1String(NM_SETTING_CONNECTION_DNS_OVER_TLS))) {
+        setDnsOverTls((NetworkManager::ConnectionSettings::DnsOverTls)connectionSettings.value(QLatin1String(NM_SETTING_CONNECTION_DNS_OVER_TLS)).toInt());
     }
 
     if (connectionSettings.contains(QLatin1String(NM_SETTING_CONNECTION_STABLE_ID))) {
@@ -778,6 +788,10 @@ NMVariantMapMap NetworkManager::ConnectionSettings::toMap() const
 
     if (mdns() != MdnsDefault) {
         connectionSetting.insert(QLatin1String(NM_SETTING_CONNECTION_MDNS), mdns());
+    }
+
+    if (dnsOverTls() != DnsOverTlsDefault) {
+        connectionSetting.insert(QLatin1String(NM_SETTING_CONNECTION_DNS_OVER_TLS), dnsOverTls());
     }
 
     if (!stableId().isEmpty()) {
@@ -1084,6 +1098,18 @@ void NetworkManager::ConnectionSettings::setMdns(NetworkManager::ConnectionSetti
     d->mdns = mdns;
 }
 
+NetworkManager::ConnectionSettings::DnsOverTls NetworkManager::ConnectionSettings::dnsOverTls() const
+{
+    Q_D(const ConnectionSettings);
+    return d->dnsOverTls;
+}
+
+void NetworkManager::ConnectionSettings::setDnsOverTls(NetworkManager::ConnectionSettings::DnsOverTls dnsOverTls)
+{
+    Q_D(ConnectionSettings);
+    d->dnsOverTls = dnsOverTls;
+}
+
 QString NetworkManager::ConnectionSettings::stableId() const
 {
     Q_D(const ConnectionSettings);
@@ -1146,6 +1172,7 @@ QDebug NetworkManager::operator<<(QDebug dbg, const NetworkManager::ConnectionSe
     dbg.nospace() << NM_SETTING_CONNECTION_LLDP << ": " << setting.lldp() << '\n';
     dbg.nospace() << NM_SETTING_CONNECTION_METERED << ": " << setting.metered() << '\n';
     dbg.nospace() << NM_SETTING_CONNECTION_MDNS << ": " << setting.mdns() << '\n';
+    dbg.nospace() << NM_SETTING_CONNECTION_DNS_OVER_TLS << ": " << setting.dnsOverTls() << '\n';
     dbg.nospace() << NM_SETTING_CONNECTION_STABLE_ID << ": " << setting.stableId() << '\n';
     dbg.nospace() << "===================\n";
     const auto settingsList = setting.settings();

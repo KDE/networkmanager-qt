@@ -14,6 +14,10 @@
 #define NM_SETTING_CONNECTION_AUTOCONNECT_RETRIES "autoconnect-retries"
 #endif
 
+#if !NM_CHECK_VERSION(1, 34, 0)
+#define NM_SETTING_CONNECTION_DNS_OVER_TLS "dns-over-tls"
+#endif
+
 #include <QTest>
 
 void ConnectionSettingTest::testSetting_data()
@@ -35,6 +39,7 @@ void ConnectionSettingTest::testSetting_data()
     QTest::addColumn<int>("autoconnectSlaves");
     QTest::addColumn<int>("lldp");
     QTest::addColumn<int>("metered");
+    QTest::addColumn<int>("dnsOverTls");
     QTest::addColumn<QString>("stableId");
 
     QStringList permissions;
@@ -57,6 +62,7 @@ void ConnectionSettingTest::testSetting_data()
                               << 1 // autoconnectSlaves
                               << 1 // lldp
                               << 1 // metered
+                              << 1 // dnsOverTls
                               << QString("${CONNECTION}/${BOOT}"); // stableId
 }
 
@@ -79,6 +85,7 @@ void ConnectionSettingTest::testSetting()
     QFETCH(int, autoconnectSlaves);
     QFETCH(int, lldp);
     QFETCH(int, metered);
+    QFETCH(int, dnsOverTls);
     QFETCH(QString, stableId);
 
     NMVariantMapMap mapmap;
@@ -101,6 +108,7 @@ void ConnectionSettingTest::testSetting()
     map.insert(QLatin1String(NM_SETTING_CONNECTION_AUTOCONNECT_SLAVES), autoconnectSlaves);
     map.insert(QLatin1String(NM_SETTING_CONNECTION_LLDP), lldp);
     map.insert(QLatin1String(NM_SETTING_CONNECTION_METERED), metered);
+    map.insert(QLatin1String(NM_SETTING_CONNECTION_DNS_OVER_TLS), dnsOverTls);
     map.insert(QLatin1String(NM_SETTING_CONNECTION_STABLE_ID), stableId);
 
     mapmap.insert(QLatin1String(NM_SETTING_CONNECTION_SETTING_NAME), map);

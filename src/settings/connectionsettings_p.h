@@ -47,6 +47,7 @@ public:
     NetworkManager::ConnectionSettings::Lldp lldp;
     NetworkManager::ConnectionSettings::Metered metered;
     NetworkManager::ConnectionSettings::Mdns mdns;
+    NetworkManager::ConnectionSettings::DnsOverTls dnsOverTls;
     QString stableId;
     Setting::List settings;
 
