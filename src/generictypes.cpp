@@ -43,11 +43,9 @@ QDBusArgument &operator<<(QDBusArgument &argument, const NMStringMap &mydict)
 {
     argument.beginMap(QMetaType::QString, QMetaType::QString);
 
-    QMapIterator<QString, QString> i(mydict);
-    while (i.hasNext()) {
-        i.next();
+    for (auto [key, value] : mydict.asKeyValueRange()) {
         argument.beginMapEntry();
-        argument << i.key() << i.value();
+        argument << key << value;
         argument.endMapEntry();
     }
     argument.endMap();
