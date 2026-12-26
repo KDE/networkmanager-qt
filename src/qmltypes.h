@@ -6,7 +6,7 @@
 
 #pragma once
 
-#include <manager.h>
+#include "manager.h"
 
 #include <qqmlregistration.h>
 
