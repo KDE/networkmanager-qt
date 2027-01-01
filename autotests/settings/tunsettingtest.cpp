@@ -22,7 +22,7 @@ void TunSettingTest::testSetting_data()
     QTest::addColumn<bool>("vnetHdr");
 
     QTest::newRow("setting1") << QString("randomGroup") // group
-                              << (quint32)2 // mode
+                              << (quint32)1 // mode
                               << true // multi-queue
                               << QString("randomOwner") // owner
                               << true // pi
